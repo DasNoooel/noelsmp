@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NoelGames – Spiele direkt im Browser</title>
-<meta name="description" content="NoelGames: kostenlose Browser-Spiele ohne Download. Spiel NoelNite und NoelSurfers direkt im Browser.">
+<meta name="description" content="NoelGames: kostenlose Browser-Spiele ohne Download. Spiel NoelNite, NoelSurfers und NoelClimb direkt im Browser.">
 <meta name="theme-color" content="#070c18">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%235aa2ff'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M19 45V19h6l14 16V19h6v26h-6L25 29v16z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@ nav a.cta:hover{background:rgba(59,130,246,.32)}
 .sechead{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}
 .sechead h2{font-size:28px;font-weight:800;letter-spacing:-.5px}
 .sechead span{color:var(--muted);font-size:14px;font-weight:600}
-.games{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .game{position:relative;display:flex;flex-direction:column;border-radius:28px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1),border-color .3s,box-shadow .35s;isolation:isolate}
 .game::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(140deg,var(--a),transparent 45%,transparent 60%,var(--b));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;z-index:2;pointer-events:none}
 .game:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.04),0 20px 80px -20px var(--glow)}
@@ -60,7 +60,7 @@ nav a.cta:hover{background:rgba(59,130,246,.32)}
 .badge em{font-style:normal;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.4px;background:rgba(7,12,24,.7);backdrop-filter:blur(6px);border:1px solid var(--line2)}
 .badge em.new{background:linear-gradient(180deg,#5aa2ff,#2563eb);border-color:transparent;box-shadow:0 6px 18px rgba(37,99,235,.5)}
 .info{position:relative;padding:0 26px 26px;margin-top:-34px;z-index:1;display:flex;flex-direction:column;flex:1}
-.info h3{font-size:32px;font-weight:900;letter-spacing:-.8px}
+.info h3{font-size:30px;font-weight:900;letter-spacing:-.8px}
 .info p{color:var(--muted);line-height:1.6;margin:8px 0 16px;font-size:15.5px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
 .tags span{padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:#c9d6ee}
@@ -74,6 +74,7 @@ nav a.cta:hover{background:rgba(59,130,246,.32)}
 .meta svg{width:15px;height:15px}
 .nn{--a:#ffb020;--b:#f97316;--glow:rgba(249,115,22,.55)}
 .ns{--a:#5aa2ff;--b:#2563eb;--glow:rgba(37,99,235,.6)}
+.nc{--a:#4ade80;--b:#16a34a;--glow:rgba(22,163,74,.55)}
 .soon{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding:26px 28px;border-radius:28px;border:1.5px dashed rgba(255,255,255,.14);background:rgba(255,255,255,.02)}
 .soon .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line2);flex:none}
 .soon .ic svg{width:26px;height:26px;color:var(--muted)}
@@ -90,6 +91,7 @@ footer a:hover{color:#fff}
 /* Einblenden */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.9,.3,1)}
 .rv.in{opacity:1;transform:none}
+@media (max-width:1100px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){
   .games{grid-template-columns:1fr}
   nav a:not(.cta){display:none}
@@ -114,7 +116,7 @@ footer a:hover{color:#fff}
 
 <main>
   <section class="hero wrap">
-    <div class="kicker rv"><i></i>2 Spiele online · mehr kommen bald</div>
+    <div class="kicker rv"><i></i>3 Spiele online · mehr kommen bald</div>
     <h1 class="rv">Spiele direkt<br>im <span>Browser.</span></h1>
     <p class="rv">Kein Download, keine Installation. Such dir ein Spiel aus, erstell ein Konto und leg los.</p>
     <div class="facts rv">
@@ -125,10 +127,10 @@ footer a:hover{color:#fff}
   </section>
 
   <section class="sec wrap" id="spiele">
-    <div class="sechead rv"><h2>Alle Spiele</h2><span>2 Spiele</span></div>
+    <div class="sechead rv"><h2>Alle Spiele</h2><span>3 Spiele</span></div>
     <div class="games">
       <a class="game ns rv" href="noelsurfers/">
-        <div class="shot"><img src="assets/noelsurfers.jpg" alt="Screenshot von NoelSurfers: Spieler auf einem Hoverboard zwischen Gleisen und Häusern"><div class="badge"><em class="new">NEU</em><em>Einzelspieler</em></div></div>
+        <div class="shot"><img src="assets/noelsurfers.jpg" alt="Screenshot von NoelSurfers: Spieler auf einem Hoverboard zwischen Gleisen und Häusern"><div class="badge"><em>Einzelspieler</em></div></div>
         <div class="info">
           <h3>NoelSurfers</h3>
           <p>Renn über die Gleise, spring über Hürden und weich Zügen aus. Sammel Münzen, erfülle Quests und schalte Charaktere und Hoverboards frei.</p>
@@ -137,12 +139,21 @@ footer a:hover{color:#fff}
         </div>
       </a>
       <a class="game nn rv" href="noelnite/">
-        <div class="shot"><img src="assets/noelnite.jpg" alt="Screenshot von NoelNite: Charakter Flint mit Spitzhacke im Hauptmenü"><div class="badge"><em>Multiplayer</em><em>Battle</em></div></div>
+        <div class="shot"><img src="assets/noelnite.jpg" alt="Screenshot von NoelNite: Charakter Flint mit Spitzhacke im Hauptmenü"><div class="badge"><em>Battle Royale</em><em>50 Spieler</em></div></div>
         <div class="info">
           <h3>NoelNite</h3>
-          <p>Lande auf der Insel, sammel Material, bau Wände, Treppen und Böden und kämpf dich bis zum Sieg. Mit Autos, Freunden und Partys.</p>
-          <div class="tags"><span>Third-Person</span><span>Bauen</span><span>Autos</span><span>Mit Freunden</span></div>
-          <div class="play"><span class="btn">Spielen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg>Bis zu 10 Spieler</span></div></div>
+          <p>Spring aus dem Battlebus, gleite auf die riesige Insel, plündere Truhen, bau dich hoch und überleb den Sturm – 50 Spieler, nur einer gewinnt.</p>
+          <div class="tags"><span>Battle Royale</span><span>Battlebus</span><span>Bauen</span><span>Mit Freunden</span></div>
+          <div class="play"><span class="btn">Spielen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg>Bis zu 50 Spieler</span></div></div>
+        </div>
+      </a>
+      <a class="game nc rv" href="noelclimb/">
+        <div class="shot"><img src="assets/noelclimb.jpg" alt="Screenshot von NoelClimb: Monstertruck mit Flammen-Lackierung fährt über einen grasbewachsenen Hügel"><div class="badge"><em class="new">NEU</em><em>Rennen</em></div></div>
+        <div class="info">
+          <h3>NoelClimb</h3>
+          <p>Gib Gas und kämpf dich die Hügel hoch, bevor der Sprit ausgeht. 15 Fahrzeuge zum Tunen, Rennen gegen Bots und sechs Strecken.</p>
+          <div class="tags"><span>Physik-Rennen</span><span>Block-Look</span><span>Tuning</span><span>Bots</span></div>
+          <div class="play"><span class="btn">Spielen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M5 14l2-6h8l3 6"/></svg>15 Fahrzeuge</span></div></div>
         </div>
       </a>
       <div class="soon rv">
