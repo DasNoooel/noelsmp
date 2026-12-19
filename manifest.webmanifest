@@ -1,0 +1,17 @@
+{
+  "name": "NoelNite",
+  "short_name": "NoelNite",
+  "description": "Battle Royale mit Bauen – NoelNite als App für deinen PC.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#06124a",
+  "theme_color": "#0a1560",
+  "lang": "de",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
